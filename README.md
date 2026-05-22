@@ -26,3 +26,13 @@
 Первичные баллы переводяться в баллы оценки как (x/5)*5.5
 
 Фактический список:
+
+1) Spring Security — авторизация через HTTP Basic Auth. POST /employee доступен только роли ADMIN, GET-эндпоинты — любому аутентифицированному пользователю. Пароли хранятся в памяти с BCrypt-хэшированием.
+
+2) Logback. Кастомный конвертер MaskingMessageConverter автоматически заменяет email-адреса и телефонные номера в логах на [EMAIL MASKED] и [PHONE MASKED]. Console appender выводит читаемый формат с маскировкой, file appender пишет JSON-логи (logstash-logback-encoder) с ротацией по дням и хранением 30 дней. 
+
+3) Freemarker — эндпоинт GET /employee/{id}/html возвращает заполненный HTML-документ с профилем сотрудника. Шаблон employee.ftlh использует директивы Freemarker для обработки отсутствующих полей.
+
+4) Наблюдатели и событийный подход. Стандартные события в Spring — при создании сотрудника EmployeeService публикует EmployeeCreatedEvent через ApplicationEventPublisher. EmployeeEventListener подписывается на это событие через @TransactionalEventListener и отправляет данные в Kafka только после успешного коммита транзакции.
+
+5) Prometheus — метрики приложения через Micrometer. Счётчик employees_created_total считает сколько сотрудников создано с момента запуска, gauge employees_total показывает текущее количество в базе. Метрики доступны на /actuator/prometheus.
