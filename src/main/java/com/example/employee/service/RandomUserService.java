@@ -2,6 +2,7 @@ package com.example.employee.service;
 
 import com.example.employee.dto.CreateEmployeeRequest;
 import com.example.employee.dto.RandomUserResponse;
+import com.example.employee.exception.EmployeeAlreadyExistsException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -38,6 +39,8 @@ public class RandomUserService {
             }
             employeeService.createEmployee(request);
             log.info("Random employee created: {} {}", request.getFirstName(), request.getLastName());
+        } catch (EmployeeAlreadyExistsException e) {
+            log.warn("Scheduled job skipped: {}", e.getMessage());
         } catch (Exception e) {
             log.error("Failed to create random employee", e);
         }
